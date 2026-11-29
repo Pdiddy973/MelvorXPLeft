@@ -52,7 +52,8 @@ jobs:
           zip_name="XpLeft-${{ steps.version.outputs.version }}.zip"
           (cd stage && zip -X "../dist/$zip_name" mods/XpLeft/XpLeft.dll mods/XpLeft/README.txt)
           entries="$(unzip -Z1 "dist/$zip_name" | sort | tr '\n' ' ')"
-          if [ "$entries" != "mods/XpLeft/XpLeft.dll mods/XpLeft/README.txt " ]; then
+          expected="$(printf '%s\n' mods/XpLeft/XpLeft.dll mods/XpLeft/README.txt | sort | tr '\n' ' ')"
+          if [ "$entries" != "$expected" ]; then
             echo "::error::The zip holds something unexpected: $entries"
             exit 1
           fi
