@@ -9,7 +9,7 @@ Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader)
 ## Install
 
 1. Install Melvor Mod Loader.
-2. Download `XpLeft-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorXPLeft/releases) (or Nexus Mods).
+2. Download `XpLeft-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorXPLeft/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/76).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\XpLeft\XpLeft.dll`.
 
 To uninstall, delete `mods\XpLeft`.
@@ -44,7 +44,7 @@ dotnet build -c Release -p:GameDir="$PWD/refs/game" -p:OutputPath="$PWD/build/"
 <summary>Making a release</summary>
 
 1. Set `<Version>` in `XpLeft.csproj` and add the changes to `CHANGELOG.md`.
-2. Publish a GitHub release with the tag `v<version>`, for example `v1.0.0`.
+2. Publish a GitHub release with the tag `v<version>`, for example `v1.0.0`. Leave the description empty to have it filled with the `CHANGELOG.md` lines for that version.
 
 The Build workflow then builds the mod and attaches `XpLeft-<version>.zip` to the release. It stops with an error if the tag and `<Version>` don't match.
 

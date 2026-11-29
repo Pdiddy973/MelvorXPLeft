@@ -1,6 +1,7 @@
 # Builds the mod against the stand-in assemblies in refs/ on every push and pull request.
 # When a release is published, it also attaches XpLeft-<version>.zip to that release and, once the
 # NEXUS_FILE_ID and NEXUS_MOD_ID variables and the NEXUSMODS_API_KEY secret are set, uploads it to Nexus Mods.
+# An empty release description is filled with that version's CHANGELOG.md lines.
 name: Build
 
 on:
@@ -72,7 +73,7 @@ jobs:
 
       - name: Changelog for this version
         id: notes
-        if: github.event_name == 'release' && vars.NEXUS_FILE_ID != ''
+        if: github.event_name == 'release'
         env:
           VERSION: ${{ steps.version.outputs.version }}
         run: |
@@ -87,6 +88,16 @@ jobs:
             echo "$notes"
             echo "CHANGELOG_END"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Release notes from changelog
+        if: github.event_name == 'release' && github.event.release.body == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: ${{ steps.notes.outputs.text }}
+        run: |
+          # Fills an empty release description with the changelog lines as a list.
+          printf '%s\n' "$NOTES" | sed 's/^/- /' > release-notes.md
+          gh release edit "${{ github.event.release.tag_name }}" --notes-file release-notes.md
 
       - name: Upload to Nexus Mods
         if: github.event_name == 'release' && vars.NEXUS_FILE_ID != ''
