@@ -25,4 +25,4 @@ Melvor Idle 2 0.11.7-alpha and Melvor Mod Loader 0.3.0.
 This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by
 Pdiddy973.
 
-Source and license (MIT): https://github.com/Pdiddy973/MevlorXpLeft
+Source and license (MIT): https://github.com/Pdiddy973/MelvorXPLeft

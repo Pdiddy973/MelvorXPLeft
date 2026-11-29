@@ -7,7 +7,7 @@ Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader)
 ## Install
 
 1. Install Melvor Mod Loader.
-2. Download `XpLeft-<version>.zip` from [Releases](https://github.com/Pdiddy973/MevlorXpLeft/releases) (or Nexus Mods).
+2. Download `XpLeft-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorXPLeft/releases) (or Nexus Mods).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\XpLeft\XpLeft.dll`.
 
 To uninstall, delete `mods\XpLeft`.
