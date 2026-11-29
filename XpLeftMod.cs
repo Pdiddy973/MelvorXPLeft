@@ -105,7 +105,6 @@ public class XpLeftMod : IMod
             float other = Math.Max(box.CustomMinimumSize.X, box.Size.X) - time.GetContentWidth();
             box.SetMeta(OtherMeta, other);
             box.SetMeta(WidthMeta, Step(Math.Max(box.CustomMinimumSize.X, box.Size.X) + longest));
-            Once("footer layout: " + Describe(box, 0));
         }
         float width = (float)box.GetMeta(WidthMeta).AsDouble();
         float needed = (float)box.GetMeta(OtherMeta).AsDouble() + label.GetContentWidth();
@@ -118,15 +117,6 @@ public class XpLeftMod : IMod
     }
 
     static float Step(float width) => MathF.Ceiling(width / WidthStep) * WidthStep;
-
-    /// <summary>One line per node under the time area (type, name, size), for the log when the layout needs a look.</summary>
-    static string Describe(Node node, int depth)
-    {
-        string line = "\n" + new string(' ', depth * 2) + node.GetType().Name + " " + node.Name + (node is Control c ? $" {c.Size.X:0}x{c.Size.Y:0} min {c.CustomMinimumSize.X:0}" : "");
-        if (depth > 3) return line;
-        foreach (Node child in node.GetChildren()) line += Describe(child, depth + 1);
-        return line;
-    }
 
     /// <summary>"[b]12,345 XP[/b] ·" for the tracked skill's level goal, or "--" when there is no single skill.</summary>
     static string Text(TrackerComponent? tracker)
