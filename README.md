@@ -1,6 +1,6 @@
 # XP Left
 
-A mod for Melvor Idle 2 that shows how much XP is left next to the time left in the skill footer, for example "**12,345 XP** · **6m 53s** left to Level 61". The XP is counted to the level picked with the footer's arrows, so changing that level changes the XP shown. The time and bar area widens to fit the text.
+A mod for Melvor Idle 2 that shows how much XP is left next to the time left in the skill footer, for example "**12,345 XP** · **6m 53s** left to Level 61". The XP is counted to the level picked with the footer's arrows, so changing that level changes the XP shown.
 
 ![XP Left in the skill footer: 5,613 XP to the next level, and 12,963,297 XP to a goal of 99](docs/nexus-main.png)
 
@@ -13,6 +13,15 @@ Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader)
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\XpLeft\XpLeft.dll`.
 
 To uninstall, delete `mods\XpLeft`.
+
+<details>
+<summary>How it works</summary>
+
+The XP left is the XP needed for the level picked with the footer's arrows minus the XP you have now, updated every frame together with the game's own time. It uses the game's font and colours.
+
+The time and bar area gets one fixed width that fits the longest XP text, so the bar does not move as the numbers change. When the footer tracks more than one skill, the game hides the time to level, and the XP goes with it.
+
+</details>
 
 <details>
 <summary>Build from source</summary>
