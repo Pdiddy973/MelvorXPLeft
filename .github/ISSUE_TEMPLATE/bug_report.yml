@@ -36,7 +36,7 @@ body:
     id: log
     attributes:
       label: MelvorModLoader.log
-      description: The file is in the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). Paste it here, or the lines that mention XP Left.
+      description: The file is in the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). Paste it here, or the lines that start with [XpLeft].
       render: text
   - type: input
     id: mods
