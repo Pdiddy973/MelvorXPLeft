@@ -1,4 +1,4 @@
-XP Left 0.1.0  -  a mod for Melvor Idle 2
+XP Left 0.2.0  -  a mod for Melvor Idle 2
 =========================================
 
 Shows how much XP is left next to the time left in the skill footer, for example
@@ -17,6 +17,13 @@ files). The mod ends up in mods\XpLeft\XpLeft.dll. Start the game.
 UNINSTALL
 ---------
 Delete the folder mods\XpLeft.
+
+LANGUAGES
+---------
+The mod's texts follow the game's language when the lang folder has a file for it, and are in
+English otherwise. To pick another language, put its code (de, fr, pt-BR...) in a file
+language.txt in mods\XpLeft. To add a language, copy lang\en.json, translate the text on
+the right of each line and send it in: https://github.com/Pdiddy973/MelvorXPLeft/issues
 
 TESTED WITH
 -----------

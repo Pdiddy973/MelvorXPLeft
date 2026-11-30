@@ -22,8 +22,10 @@ public class XpLeftMod : IMod
     const string LabelName = "XpLeftLabel";
     const string WidthMeta = "xp_left_width";
     const string OtherMeta = "xp_left_other_width";
+    /// <summary>"12,345 XP" in the language in use.</summary>
+    static readonly string s_xp = Lang.T("{0} XP");
     /// <summary>The XP text at its longest: past level 99 the XP to a goal has at most eight digits.</summary>
-    const string Longest = "88,888,888 XP · ";
+    static readonly string Longest = string.Format(s_xp, "88,888,888") + " · ";
     /// <summary>Widths are rounded up to this step.</summary>
     const float WidthStep = 20;
 
@@ -121,10 +123,10 @@ public class XpLeftMod : IMod
     /// <summary>"[b]12,345 XP[/b] ·" for the tracked skill's level goal, or "--" when there is no single skill.</summary>
     static string Text(TrackerComponent? tracker)
     {
-        if (tracker == null || tracker.TrackedExperience.Count != 1) return "[b]-- XP[/b] · ";
+        if (tracker == null || tracker.TrackedExperience.Count != 1) return $"[b]{string.Format(s_xp, "--")}[/b] · ";
         ExperienceComponent skill = tracker.TrackedExperience[0];
         double left = Math.Max(0, Math.Ceiling(skill.Table.GetXpForLevel(tracker.LevelGoal) - skill.Xp));
-        return $"[b]{left:N0} XP[/b] · ";
+        return $"[b]{string.Format(s_xp, left.ToString("N0"))}[/b] · ";
     }
 
     void Once(string message)
