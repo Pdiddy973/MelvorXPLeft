@@ -1,6 +1,7 @@
 # Builds a clean Release and writes dist\XpLeft-<version>.zip with the game folder's layout:
 #   mods/XpLeft/XpLeft.dll
 #   mods/XpLeft/README.txt
+#   mods/XpLeft/lang/*.json
 # The zip is opened again afterwards and the script fails if it holds anything else.
 #   powershell -File package.ps1 [-GameDir "D:\SteamLibrary\steamapps\common\Melvor Idle 2"]
 param([string]$GameDir = 'C:\Program Files (x86)\Steam\steamapps\common\Melvor Idle 2')
@@ -26,6 +27,9 @@ if (Test-Path $zip) { Remove-Item $zip }
 $files = [ordered]@{
     'mods/XpLeft/XpLeft.dll' = (Join-Path $build 'XpLeft.dll')
     'mods/XpLeft/README.txt'      = (Join-Path $root 'README.txt')
+}
+foreach ($lang in Get-ChildItem (Join-Path $root 'lang') -Filter '*.json' | Sort-Object Name) {
+    $files["mods/XpLeft/lang/$($lang.Name)"] = $lang.FullName
 }
 $stream = [IO.File]::Open($zip, [IO.FileMode]::Create)
 $archive = New-Object IO.Compression.ZipArchive($stream, [IO.Compression.ZipArchiveMode]::Create)
