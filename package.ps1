@@ -15,7 +15,7 @@ $version = ($csproj.Project.PropertyGroup | ForEach-Object { $_.Version } | Wher
 $build = Join-Path $env:TEMP 'XpLeft-build'
 if (Test-Path $build) { Remove-Item -Recurse -Force $build }
 
-& dotnet build (Join-Path $root 'XpLeft.csproj') -c Release -p:GameDir="$GameDir" -p:OutputPath="$build\"
+& dotnet build (Join-Path $root 'XpLeft.csproj') -c Release -p:GameDir="$GameDir" -p:OutputPath="$build/"
 if ($LASTEXITCODE -ne 0) { throw 'the build failed' }
 
 $dist = Join-Path $root 'dist'
