@@ -3,7 +3,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <AssemblyName>XpLeft</AssemblyName>
     <RootNamespace>XpLeft</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.1.1</Version>
     <Product>Melvor Idle 2 XP Left</Product>
     <AssemblyTitle>XP Left</AssemblyTitle>
     <Description>Shows the XP left to the chosen level goal next to the time left in the skill footer (requires Melvor Mod Loader).</Description>

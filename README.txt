@@ -1,4 +1,4 @@
-XP Left 0.2.0  -  a mod for Melvor Idle 2
+XP Left 0.1.1  -  a mod for Melvor Idle 2
 =========================================
 
 Shows how much XP is left next to the time left in the skill footer, for example
