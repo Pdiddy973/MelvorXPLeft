@@ -1,18 +1,41 @@
 # XP Left
 
-A mod for Melvor Idle 2 that shows how much XP is left next to the time left in the skill footer, for example "**12,345 XP** · **6m 53s** left to Level 61". The XP is counted to the level picked with the footer's arrows, so changing that level changes the XP shown.
-
 ![XP Left in the skill footer: 5,613 XP to the next level, and 12,963,297 XP to a goal of 99](docs/nexus-main.png)
 
-Requires [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
+Shows how much XP is left next to the time left in the skill footer of Melvor Idle 2, for example "12,345 XP · 6m 53s left to Level 61".
+
+## Features
+
+- Counts to the level you pick with the footer's arrows. Pick another level and the XP changes with it.
+- Updates together with the game's own time.
+- Uses the game's own font and colours.
+- The bar stays in place as the numbers change.
+
+## Notes
+
+- There is nothing to set up.
+- When the footer tracks more than one skill, the game hides the time to level, and the XP goes with it.
 
 ## Install
 
-1. Install Melvor Mod Loader.
+1. Install [Melvor Mod Loader](https://github.com/falorfrozen-cmd/MelvorModLoader) 0.1.3 or newer.
 2. Download `XpLeft-<version>.zip` from [Releases](https://github.com/Pdiddy973/MelvorXPLeft/releases) or [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/76).
 3. Extract it into the game folder (Steam > right-click Melvor Idle 2 > Manage > Browse local files). The mod ends up in `mods\XpLeft\XpLeft.dll`.
+4. Start the game.
 
 To uninstall, delete `mods\XpLeft`.
+
+## Links
+
+- [Nexus Mods](https://www.nexusmods.com/melvoridle2/mods/76)
+- [Releases](https://github.com/Pdiddy973/MelvorXPLeft/releases)
+- [Report a problem](https://github.com/Pdiddy973/MelvorXPLeft/issues)
+
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md).
+
+## More
 
 <details>
 <summary>How it works</summary>
@@ -67,9 +90,9 @@ The mod reads a few private parts of the game's skill footer. If a game update r
 
 </details>
 
-## Made with Claude
+## Credits
 
-This mod was written with the help of Claude, Anthropic's AI assistant, and tested in game by Pdiddy973.
+Made with the help of Claude, Anthropic's AI assistant. Built on Melvor Mod Loader by falorfrozen.
 
 ## License
 
